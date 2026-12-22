@@ -1,0 +1,1225 @@
+{
+  "$schema": "https://raw.githubusercontent.com/eoinforker/ceruden/main/docs/schemas/plugins/ceruden-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "Ceruden Plugins",
+  "owner": "eoinforker",
+  "plugins": [
+    {
+      "id": "eoinforker.toolbox",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/toolbox"
+      },
+      "description": "The small jobs you open ten tabs for: JSON, JWTs, Base64, URLs, IDs, timestamps and contrast. Nothing leaves your machine.",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "25bd5e845393d40dae42e2a711b230243922af961a509b8261a0d22c16fdb2f9",
+          "execution": "sandboxed-ui",
+          "minimumCeruden": "1.4.248",
+          "name": "Toolbox",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Toolbox"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/toolbox/images/icon.png",
+              "alt": "Toolbox",
+              "sha256": "ca2b6aeef7cb9b9c7b246d079c9e448ffbce5953632f24d3f396fd787a706737",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/toolbox/images/json.webp",
+                "alt": "A pasted line of JSON, formatted in the Toolbox panel",
+                "sha256": "f79569da39009be2901715d7620a53962ac608dc428f5d7570bff5c9c07d4755",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/toolbox/images/full.webp",
+                "alt": "The Toolbox panel beside an open file",
+                "sha256": "fb95a00865d2c921ccfac6c5ac243368097124cdaf09030406df1c5c2727ba2d",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/toolbox/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.scratchpad",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/scratchpad"
+      },
+      "description": "A note and a checklist that belong to the workspace you are in. Switch branch and it switches with you.",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "2c911440d9dbc86bfe4e2bbe6e4c6c21fc42d4232efd47e965bd2a5de60f08c3",
+          "execution": "sandboxed-ui",
+          "minimumCeruden": "1.4.248",
+          "name": "Scratchpad",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Scratchpad"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/scratchpad/images/icon.png",
+              "alt": "Scratchpad",
+              "sha256": "a8708c831c6e64a62312748ab4c3096640938193a893da814e0cfe03a2069619",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/scratchpad/images/note.webp",
+                "alt": "A note and a checklist for the current workspace",
+                "sha256": "986a679b4ef902b2429d30811ad2b37daed057aff3e3bff65b16c3842fc2b28d",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/scratchpad/images/full.webp",
+                "alt": "The Scratchpad panel beside an open file",
+                "sha256": "b5c60de882c5793a698e2485f73ed6d1b7c51f8267b1cfd548a6ce3acd9129cc",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/scratchpad/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.agent-board",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/agent-board"
+      },
+      "description": "Every agent in every workspace, sorted by who needs you first. Click one to go to it.",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "821053105274a3c44df8035eea2880d4acbb7b5b3e8171d058e20330308979d4",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.248",
+          "name": "Agent Board",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Agent Board"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "agent:read"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/agent-board/images/icon.png",
+              "alt": "Agent Board",
+              "sha256": "40e6f41b41482e2c8d3acb6736dc9b6e514f181bdfafb44a335b961916938a1c",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/agent-board/images/board.webp",
+                "alt": "One agent working and two done, listed in the Agent Board panel",
+                "sha256": "91d9af9cdb2c8c86c56613a4e5f3575117f530f02e0508a8827b08b003b20e5c",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/agent-board/images/full.webp",
+                "alt": "The Agent Board panel beside a diff",
+                "sha256": "1f3c25d272d1fbf0fdf1ba329294ded3522b7223dab8e9088521c6a4d5fdb1f4",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/agent-board/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.system-monitor",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/system-monitor"
+      },
+      "description": "Processor, memory and load on the computer your agents share, so you know when to stop adding more.",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "3cde36e02870c36567a706948cd67454d8363817bb67c5dba91b8f53dd689ea5",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.248",
+          "name": "System Monitor",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "System Monitor"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/system-monitor/images/icon.png",
+              "alt": "System Monitor",
+              "sha256": "d27eee5ffefe41faf58ac50141c877d10707a5fe0d8a41f8cf1c7d4e12a54eb2",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/system-monitor/images/monitor.webp",
+                "alt": "Processor, memory and core use in the System Monitor panel",
+                "sha256": "5a564675d94a186d54b5d6a397091800ca1c7e172c50b1a5b1426ab76cd37ce3",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/system-monitor/images/full.webp",
+                "alt": "The System Monitor panel beside a diff",
+                "sha256": "c28b53a43762058efaa9266665943cb5e95598cd28162caecad76d1b008d9a92",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/system-monitor/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.den-run",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/den-run"
+      },
+      "description": "A small game for long builds. Space jumps, and it pauses when you look away.",
+      "categories": [
+        "panels"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "1a4bde595af35ae06b9f6ff1ca257637f061599a2f8cd8a94d3f1949289cd170",
+          "execution": "sandboxed-ui",
+          "minimumCeruden": "1.4.248",
+          "name": "Den Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Den Run"
+            }
+          ],
+          "capabilities": [
+            "storage:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/den-run/images/icon.png",
+              "alt": "Den Run",
+              "sha256": "a415118be5bf5afad965f5c9dd330a4ecf2a108024f4e8377d8186b5c3c9df3d",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/den-run/images/game.webp",
+                "alt": "A blue fox leaping towards a log",
+                "sha256": "1e0159467d0ce2208eaa025b7630849db51e503b276cd9fbcaa499935b6e8f30",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/den-run/images/full.webp",
+                "alt": "Den Run in the sidebar while agents work",
+                "sha256": "b896c5f60793ded4a4a94f0c2a6d4c5144a0b0b1ca87dc7ef670bc5ad0d3175d",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/den-run/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.cerulean",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/cerulean"
+      },
+      "description": "Our own colors: the night of ceruden.com and a warm paper light, with an ember for errors.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "59b8082284e0577f9db9b32ab1c71fe066674cbb79714e88bab04dc3b483d308",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Cerulean",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Cerulean Night"
+            },
+            {
+              "kind": "themes",
+              "name": "Cerulean Paper"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Cerulean Night"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Cerulean Paper"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/cerulean/images/icon.png",
+              "alt": "Cerulean",
+              "sha256": "99671ecf365bb9bb43e5a33268a66f53d5deeabe71e0cbb68a8fd9767748f8db",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/cerulean/images/cover.webp",
+              "alt": "Code in Cerulean Paper and Night",
+              "sha256": "449049a30f6253384e4f7e0a337fe6cea8d6f7317ca455ef889ba55043e3565f",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/cerulean/images/cerulean-night.webp",
+                "alt": "A code review in Cerulean Night",
+                "sha256": "da5452966f4aa7f649c719db7663e797519b57485c2b7f0acc13b798b8b1f834",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/cerulean/images/cerulean-paper.webp",
+                "alt": "A code review in Cerulean Paper",
+                "sha256": "2c9f5c7aacab32c41ed7821e5c4779dd3ef015e20b283dc6decd458124a6b7a6",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/cerulean/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.catppuccin",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/catppuccin"
+      },
+      "description": "Soft pastels on a warm dark base, with a light one for daytime.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "26b4c3a328b96bbab61dee665fc5d3572ba5405b2103a40bf20d6ae8145d556b",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Catppuccin",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Latte"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/catppuccin/images/icon.png",
+              "alt": "Catppuccin",
+              "sha256": "fc25f00fa6f303635acf78065d8486818453fae8ef8646a8379520c562ad0cfe",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/catppuccin/images/cover.webp",
+              "alt": "Code in Catppuccin Latte, Macchiato and Mocha",
+              "sha256": "0ec8dada4a942a8dd9ecd857d633727367124f19ef89942515c46ebaa88e509c",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/catppuccin/images/catppuccin-mocha.webp",
+                "alt": "A code review in Catppuccin Mocha",
+                "sha256": "f3ed152409dea543e92f69c25edfc1d6d52b2bef7215672f688a51c9201b0e1f",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/catppuccin/images/catppuccin-macchiato.webp",
+                "alt": "A code review in Catppuccin Macchiato",
+                "sha256": "47434e2e586ca33684df22c4592311056c2542d07f77a0432fcf5f0e2537cee3",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/catppuccin/images/catppuccin-latte.webp",
+                "alt": "A code review in Catppuccin Latte",
+                "sha256": "31c3400a6a9e1221825639199433015d07029760e4b0817365c21d2cfbad436d",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/catppuccin/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.tokyo-night",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/tokyo-night"
+      },
+      "description": "Deep blue with neon accents, for late hours.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "8587eef3b8f383d3bff1a1c72fc3b80423d7abee5700ad25f6baad54842485d3",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Tokyo Night",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Tokyo Night"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/tokyo-night/images/icon.png",
+              "alt": "Tokyo Night",
+              "sha256": "a924d0327f0fa15faec1fe1835db71becf72321df40eb861574d40ee6c811680",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/tokyo-night/images/cover.webp",
+              "alt": "Code in Tokyo Night",
+              "sha256": "6ab22061c5a9770c3043038c1919b030ca9fbe5857b360d36f7454f368bbd866",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/tokyo-night/images/tokyo-night.webp",
+                "alt": "A code review in Tokyo Night",
+                "sha256": "d1d70c155c5ac16422644b590572d1a805dbfe2f7ea6df6abc44d097c839e6ea",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/tokyo-night/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.rose-pine",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/rose-pine"
+      },
+      "description": "Muted rose, pine and gold. Two darks and a paper light.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "b4d01fe2f653d184d816634329b5442961973cf179e92fca776e3ac635d39bdd",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Rosé Pine",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Dawn"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Dawn"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/rose-pine/images/icon.png",
+              "alt": "Rosé Pine",
+              "sha256": "dbde12ae90be34cff67b441818dae307fa61e895a94b4703bad859f38d9055ba",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/rose-pine/images/cover.webp",
+              "alt": "Code in Rosé Pine Dawn, Moon and the original",
+              "sha256": "758791ca95ca5f3f77dbdb448f311a6000c76aeb0d249215211474a123020cd0",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/rose-pine/images/rose-pine.webp",
+                "alt": "A code review in Rosé Pine",
+                "sha256": "cfc3a0a532db52871d3135abd1bed80cd5c136ba3b30226de8818e7c6177d5c8",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/rose-pine/images/rose-pine-moon.webp",
+                "alt": "A code review in Rosé Pine Moon",
+                "sha256": "cf1b6b6e7c0c22fbf08a602055332184441c632594503f4edbfa6b92230cc266",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/rose-pine/images/rose-pine-dawn.webp",
+                "alt": "A code review in Rosé Pine Dawn",
+                "sha256": "670958c61f8c81e9425f9d7e6988fb4f3198b5e1c1ef7d4aaf6e8c44e88a54a5",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/rose-pine/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.gruvbox",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/gruvbox"
+      },
+      "description": "Warm, retro and easy on the eyes, dark and light.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "63992e57e4e2984bf88abe88715e8d3725d0ca3505f6634021ef99a386720860",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Gruvbox",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Gruvbox Dark"
+            },
+            {
+              "kind": "themes",
+              "name": "Gruvbox Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Gruvbox Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Gruvbox Light"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/gruvbox/images/icon.png",
+              "alt": "Gruvbox",
+              "sha256": "cf4d8c536c1274daf43da35a4b12770667b699732fc5d9aaec9d0e69e82a2f48",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/gruvbox/images/cover.webp",
+              "alt": "Code in Gruvbox Light and Dark",
+              "sha256": "be00bbb9c9a654d8845c496c8d4ca4dbd3888e4f4d9927c9f8563a89cca640dc",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/gruvbox/images/gruvbox-dark-medium.webp",
+                "alt": "A code review in Gruvbox Dark",
+                "sha256": "f03dad8293f460412e2212f8b2d9b42fb432424bdefac837c24e8046959ccb41",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/gruvbox/images/gruvbox-light-medium.webp",
+                "alt": "A code review in Gruvbox Light",
+                "sha256": "effa711b47e4fdcb92873d2f06b34bc24169f9c88f673f039c8a6aa86a84e5d2",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/gruvbox/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.nord",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/nord"
+      },
+      "description": "Cool grey blues with very little noise.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "a5fe62b7ce732a56dbba486893d1503bf224ead526af27fde43047ef49fd2ad8",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Nord",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Nord"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Nord"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/nord/images/icon.png",
+              "alt": "Nord",
+              "sha256": "dcf24611da025580ccbd77df11a144f78a28138c80087ed50baf46c25a7019fb",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/nord/images/cover.webp",
+              "alt": "Code in Nord",
+              "sha256": "535750c02645d02b1dc096ba5ee7b8254edd426c04adad746f7887cc542b98f5",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/nord/images/nord.webp",
+                "alt": "A code review in Nord",
+                "sha256": "301895c4c55348a5fe7696e2afed7ab87632796ae1c7c4e68c3c4758e76eed8d",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/nord/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.ayu",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/ayu"
+      },
+      "description": "Bright orange on ink, mist or white.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "1a98aef13e673361b7bdbe7f6778164ea64a77e780f444aa6e7d814c1ab33a43",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Ayu",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Ayu Dark"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Light"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/ayu/images/icon.png",
+              "alt": "Ayu",
+              "sha256": "ae804c477e5a4cf1d6239aac5534e27a3f5bc046b4e795d54b137a5b19afb05c",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/ayu/images/cover.webp",
+              "alt": "Code in Ayu Light, Mirage and Dark",
+              "sha256": "585817bd743a4cea7a04f1bd1120e7c7d286bf63f1f13e12565e2c6d18f01133",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/ayu/images/ayu-dark.webp",
+                "alt": "A code review in Ayu Dark",
+                "sha256": "c854a08480a56522d57687cd422a23685840fa1b3805af22a4369c97c0833654",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/ayu/images/ayu-mirage.webp",
+                "alt": "A code review in Ayu Mirage",
+                "sha256": "ec4fef5c201ca5dd0d8c1678c4043f718f2d9d00d27e3bb2d13cbb016d9c6caa",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/ayu/images/ayu-light.webp",
+                "alt": "A code review in Ayu Light",
+                "sha256": "27f583658d699c9844f715ea5195ef253d6498ee0f6037178472d471431d0793",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/ayu/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.one-dark-pro",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/one-dark-pro"
+      },
+      "description": "The familiar blue grey, tuned for long sessions.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "bf1362fb8f355227e1d1ef4a97cda179cc25fe58aa899d500243c4e59d7cdccd",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "One Dark Pro",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "One Dark Pro"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "One Dark Pro"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/one-dark-pro/images/icon.png",
+              "alt": "One Dark Pro",
+              "sha256": "52cc862bb067871e4bea1d9a3ceca20848b9367e4c42467af595e507952cd2ec",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/one-dark-pro/images/cover.webp",
+              "alt": "Code in One Dark Pro",
+              "sha256": "08ad8bfff81eee57baacfa60135fcf657342db667ea54c476a0bfc7dd0c3bba4",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/one-dark-pro/images/one-dark-pro.webp",
+                "alt": "A code review in One Dark Pro",
+                "sha256": "9feba49974f1a50326304c6240abddbe867aabab0439fa3c3aa5af12dae39f10",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/one-dark-pro/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.kanagawa",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/kanagawa"
+      },
+      "description": "Ink and wave colors from a woodblock print.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "1e73a106d17b477c2df9f1eb3f277516512930e729f0ff869bbb46b7488505b5",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Kanagawa",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Kanagawa Wave"
+            },
+            {
+              "kind": "themes",
+              "name": "Kanagawa Lotus"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Kanagawa Wave"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Kanagawa Lotus"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/kanagawa/images/icon.png",
+              "alt": "Kanagawa",
+              "sha256": "d75a788005ccf35642aa78023a7de3ef2851967bd00ea9a323aa8829972ac3a1",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/kanagawa/images/cover.webp",
+              "alt": "Code in Kanagawa Lotus and Wave",
+              "sha256": "cc619b03450ba754db94dcb278e6b786cd41e9d8d4f82ab2f1fd63a086f7d2ee",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/kanagawa/images/kanagawa-wave.webp",
+                "alt": "A code review in Kanagawa Wave",
+                "sha256": "36d4639cff46046754a0b2ab6a75f42d4952d44840c6f8966ffaf5cd7899bac6",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/kanagawa/images/kanagawa-lotus.webp",
+                "alt": "A code review in Kanagawa Lotus",
+                "sha256": "af664b7b0bce877a5275f8538cf0016494bdc86b426af7a929fe20ef47285804",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/kanagawa/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.everforest",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/everforest"
+      },
+      "description": "Quiet greens for dark and light rooms.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "dfdcda759ef1a2e5af6c12024d284993744b76722cc39075b46b69b591b065ca",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "Everforest",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Everforest Dark"
+            },
+            {
+              "kind": "themes",
+              "name": "Everforest Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Everforest Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Everforest Light"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/everforest/images/icon.png",
+              "alt": "Everforest",
+              "sha256": "515fcf842b517e015e64e43b8e58958a1bc251cb4ee5baddfc8ac0a370a9980a",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "plugins/everforest/images/cover.webp",
+              "alt": "Code in Everforest Light and Dark",
+              "sha256": "47f289cb846925885e9431c21078317c6cae62e9efc6db3c2f9da8fab0810dc5",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/everforest/images/everforest-dark.webp",
+                "alt": "A code review in Everforest Dark",
+                "sha256": "61a28ff552a5fdc42748f9fc26969637f12ee470d4723eb1badd96cd0ad1a478",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/everforest/images/everforest-light.webp",
+                "alt": "A code review in Everforest Light",
+                "sha256": "0f1104e60a802ecb6c1034b8193c6cca914cb3ac4e1fdc5974f48569f4d66bc5",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/everforest/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.more-languages",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/more-languages"
+      },
+      "description": "Colors for fourteen languages Ceruden does not know yet, from Prisma and Nix to Typst and GDScript.",
+      "categories": [
+        "languages"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f5d89445413d506e411059fa3e61bd00ee4a89b5",
+          "contentHash": "0cb3890ca52bb097449323ec1cb244f8c505fabb04a0c7c188c3a9aee1a888e8",
+          "execution": "data",
+          "minimumCeruden": "1.4.246",
+          "name": "More Languages",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Prisma",
+              "detail": ".prisma"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Nix",
+              "detail": ".nix"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Gleam",
+              "detail": ".gleam"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Haskell",
+              "detail": ".hs"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "OCaml",
+              "detail": ".ml, .mli"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Erlang",
+              "detail": ".erl, .hrl, rebar.config"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Odin",
+              "detail": ".odin"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Typst",
+              "detail": ".typ"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Just",
+              "detail": ".just, justfile, .justfile"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Nushell",
+              "detail": ".nu"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "HTTP requests",
+              "detail": ".http, .rest"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "systemd units",
+              "detail": ".service, .socket, .timer, .mount, .target"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "GDScript",
+              "detail": ".gd"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "LaTeX",
+              "detail": ".tex, .sty, .cls"
+            }
+          ],
+          "fileTypes": [
+            "prisma",
+            "nix",
+            "gleam",
+            "hs",
+            "ml",
+            "mli",
+            "erl",
+            "hrl",
+            "odin",
+            "typ",
+            "just",
+            "nu",
+            "http",
+            "rest",
+            "service",
+            "socket",
+            "timer",
+            "mount",
+            "target",
+            "gd",
+            "tex",
+            "sty",
+            "cls"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/more-languages/images/icon.png",
+              "alt": "More Languages",
+              "sha256": "87672fa4639cfc9112eae1d2b06dfb471fb957487f41bd821917f1cf852c02cb",
+              "width": 512,
+              "height": 512
+            },
+            "screenshots": [
+              {
+                "path": "plugins/more-languages/images/prisma.webp",
+                "alt": "A Prisma schema with syntax colours",
+                "sha256": "7f43e75043eb185069a56243cae77c80d6fd7f0fb1e24581ffccd7fe58bcf565",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "plugins/more-languages/images/full.webp",
+                "alt": "A Prisma schema open in Ceruden",
+                "sha256": "667d4cdceab20f1db3efde8ba656de130dff4ca41fefea7d1e0bc2cb1d858e5e",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/more-languages/",
+          "updatedAt": "2026-12-22",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause"
+        }
+      ]
+    }
+  ]
+}
