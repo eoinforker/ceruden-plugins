@@ -1,0 +1,118 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "github-pr-autofix",
+  "name": "GitHub PR Autofix",
+  "version": "1.0.0",
+  "description": "Watches open pull requests for failing CI checks and review comments, then launches an agent to inspect logs, patch the branch, and run tests.",
+  "license": "MIT",
+  "repository": "https://github.com/eoinforker/ceruden-plugins",
+  "homepage": "https://ceruden.com/plugins/github-pr-autofix/",
+  "icon": "images/icon.png",
+  "engines": {
+    "ceruden": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "prs",
+        "title": "PR Autofix",
+        "icon": "branch",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "prAutofix.refresh",
+        "title": "Refresh Pull Requests",
+        "when": "workspace"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "failing-prs",
+        "text": "PRs",
+        "icon": "branch",
+        "tone": "neutral",
+        "tooltip": "GitHub PR Autofix status",
+        "command": "prAutofix.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "repo",
+        "title": "Repository override",
+        "description": "Optional owner/repo slug. Leave blank to detect from the active workspace origin remote.",
+        "type": "string",
+        "default": "",
+        "placeholder": "owner/repo"
+      },
+      {
+        "key": "agent",
+        "title": "Coding agent",
+        "description": "Agent launched to diagnose CI failures and address review comments.",
+        "type": "string",
+        "enum": ["claude", "codex", "gemini", "opencode", "cursor"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Cursor"],
+        "default": "claude"
+      },
+      {
+        "key": "pollSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often to check open pull requests in the background.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 900
+      },
+      {
+        "key": "autoFixFailures",
+        "title": "Auto-fix new CI failures",
+        "description": "Automatically start an agent task once per commit SHA when a pull request check fails.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "includeReviewComments",
+        "title": "Watch review comments",
+        "description": "Include recent pull request review comments alongside failing CI checks.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

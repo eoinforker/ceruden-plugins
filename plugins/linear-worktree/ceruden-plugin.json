@@ -1,0 +1,120 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "linear-worktree",
+  "name": "Linear Worktree",
+  "version": "1.0.0",
+  "description": "Connects to Linear with your own API key, lists assigned and ready issues, and spins up a dedicated git worktree and coding agent in one click.",
+  "license": "MIT",
+  "repository": "https://github.com/eoinforker/ceruden-plugins",
+  "homepage": "https://ceruden.com/plugins/linear-worktree/",
+  "icon": "images/icon.png",
+  "engines": {
+    "ceruden": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "issues",
+        "title": "Linear",
+        "icon": "layers",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "linearWorktree.refresh",
+        "title": "Refresh Linear Issues"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "linear-queue",
+        "text": "Linear",
+        "icon": "layers",
+        "tone": "neutral",
+        "tooltip": "Linear Worktree queue",
+        "command": "linearWorktree.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "teamKey",
+        "title": "Team key filter",
+        "description": "Optional Linear team key such as ENG to narrow the issue list.",
+        "type": "string",
+        "default": "",
+        "placeholder": "ENG"
+      },
+      {
+        "key": "scope",
+        "title": "Issue queue",
+        "description": "Which Linear issues to display in the sidebar.",
+        "type": "string",
+        "enum": ["assigned", "ready", "team"],
+        "enumLabels": ["Assigned to me", "Ready to start", "All active team issues"],
+        "default": "assigned"
+      },
+      {
+        "key": "agent",
+        "title": "Coding agent",
+        "description": "Agent launched when creating a worktree for an issue.",
+        "type": "string",
+        "enum": ["claude", "codex", "gemini", "opencode", "cursor"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Cursor"],
+        "default": "claude"
+      },
+      {
+        "key": "baseBranch",
+        "title": "Base branch",
+        "description": "Optional base branch for new worktrees. Leave blank to use the repository default.",
+        "type": "string",
+        "default": "",
+        "placeholder": "main"
+      },
+      {
+        "key": "defaultProjectId",
+        "title": "Default project",
+        "description": "Git project id where new Linear worktrees are created.",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "moveToInProgress",
+        "title": "Move issue to In Progress",
+        "description": "Transition the Linear issue to a started workflow state when launching a worktree.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

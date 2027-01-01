@@ -1,0 +1,149 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "slack-bot-bridge",
+  "name": "Slack Bot Bridge",
+  "version": "1.0.0",
+  "description": "Connects Slack via Socket Mode or local polling with no public webhooks, lets teammates mention the bot to queue Ceruden agent runs, and posts back status and diff summaries.",
+  "license": "MIT",
+  "repository": "https://github.com/eoinforker/ceruden-plugins",
+  "homepage": "https://ceruden.com/plugins/slack-bot-bridge/",
+  "icon": "images/icon.png",
+  "engines": {
+    "ceruden": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "bridge",
+        "title": "Slack Bridge",
+        "icon": "bot",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "slackBridge.toggle",
+        "title": "Toggle Slack Bot Bridge"
+      },
+      {
+        "id": "slackBridge.pollNow",
+        "title": "Poll Slack Channels Now"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "slack-bridge",
+        "text": "Slack: off",
+        "icon": "bot",
+        "tone": "neutral",
+        "tooltip": "Slack Bot Bridge connection status",
+        "command": "slackBridge.toggle"
+      }
+    ],
+    "settings": [
+      {
+        "key": "transport",
+        "title": "Connection mode",
+        "description": "Socket Mode receives mentions in real time behind NAT using an xapp token. Channel Polling uses only a bot token.",
+        "type": "string",
+        "enum": ["socket", "poll"],
+        "enumLabels": ["Socket Mode (real-time, no webhooks)", "Channel Polling (bot token only)"],
+        "default": "socket"
+      },
+      {
+        "key": "channelIds",
+        "title": "Allowed channel IDs",
+        "description": "Comma-separated Slack channel IDs (e.g. C01234567). Required for polling; optional allowlist for Socket Mode.",
+        "type": "string",
+        "default": "",
+        "placeholder": "C01234567, C07654321"
+      },
+      {
+        "key": "allowedUsers",
+        "title": "Allowed user IDs",
+        "description": "Optional comma-separated Slack user IDs permitted to queue runs. Leave blank to allow any member of allowed channels.",
+        "type": "string",
+        "default": "",
+        "placeholder": "U01234567"
+      },
+      {
+        "key": "agent",
+        "title": "Coding agent",
+        "description": "Agent launched when a Slack mention queues a task.",
+        "type": "string",
+        "enum": ["claude", "codex", "gemini", "opencode", "cursor"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Cursor"],
+        "default": "claude"
+      },
+      {
+        "key": "defaultProjectId",
+        "title": "Default repository",
+        "description": "Git project id used when a Slack message does not specify repo:<name>.",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "pollSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often to poll Slack channels in Channel Polling mode.",
+        "type": "integer",
+        "default": 15,
+        "minimum": 5,
+        "maximum": 300
+      },
+      {
+        "key": "shareUrlBase",
+        "title": "Workspace share URL base",
+        "description": "Optional base URL (e.g. https://ceruden.example.com/w/) used to append a workspace link in Slack replies.",
+        "type": "string",
+        "default": "",
+        "placeholder": "https://ceruden.example.com/w/"
+      },
+      {
+        "key": "autoConnect",
+        "title": "Connect automatically on startup",
+        "description": "Start listening to Slack as soon as the plugin activates.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

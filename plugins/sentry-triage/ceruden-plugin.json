@@ -1,0 +1,129 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "sentry-triage",
+  "name": "Sentry Triage",
+  "version": "1.0.0",
+  "description": "Lists unresolved Sentry issues with event counts and stack trace previews, then launches a reproduction and root-cause fix agent in an isolated worktree.",
+  "license": "MIT",
+  "repository": "https://github.com/eoinforker/ceruden-plugins",
+  "homepage": "https://ceruden.com/plugins/sentry-triage/",
+  "icon": "images/icon.png",
+  "engines": {
+    "ceruden": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "issues",
+        "title": "Sentry Triage",
+        "icon": "bug",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "sentryTriage.refresh",
+        "title": "Refresh Sentry Issues"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "sentry-unresolved",
+        "text": "Sentry",
+        "icon": "bug",
+        "tone": "neutral",
+        "tooltip": "Unresolved Sentry issues",
+        "command": "sentryTriage.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "baseUrl",
+        "title": "Sentry URL",
+        "description": "Base URL of your Sentry instance. Defaults to https://sentry.io.",
+        "type": "string",
+        "default": "https://sentry.io",
+        "placeholder": "https://sentry.io"
+      },
+      {
+        "key": "organization",
+        "title": "Organization slug",
+        "description": "Sentry organization slug from your Sentry URL.",
+        "type": "string",
+        "default": "",
+        "placeholder": "my-org"
+      },
+      {
+        "key": "project",
+        "title": "Project slug",
+        "description": "Sentry project slug to query for unresolved issues.",
+        "type": "string",
+        "default": "",
+        "placeholder": "web-api"
+      },
+      {
+        "key": "query",
+        "title": "Search query",
+        "description": "Sentry issue search query.",
+        "type": "string",
+        "default": "is:unresolved",
+        "placeholder": "is:unresolved level:error"
+      },
+      {
+        "key": "agent",
+        "title": "Coding agent",
+        "description": "Agent launched to reproduce and fix a Sentry issue.",
+        "type": "string",
+        "enum": ["claude", "codex", "gemini", "opencode", "cursor"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Cursor"],
+        "default": "claude"
+      },
+      {
+        "key": "pollSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often to refresh unresolved issues in the background.",
+        "type": "integer",
+        "default": 120,
+        "minimum": 30,
+        "maximum": 1800
+      },
+      {
+        "key": "defaultProjectId",
+        "title": "Default repository",
+        "description": "Git project id where triage worktrees are created.",
+        "type": "string",
+        "default": ""
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

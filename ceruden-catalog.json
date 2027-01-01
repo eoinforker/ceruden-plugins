@@ -303,6 +303,263 @@
       ]
     },
     {
+      "id": "eoinforker.github-pr-autofix",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/github-pr-autofix"
+      },
+      "description": "Watches open pull requests for failing CI checks and review comments, then launches an agent to inspect logs, patch the branch, and run tests.",
+      "categories": [
+        "panels",
+        "automation"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "ac6b981293b821ea11de8c2f08eea70c5185eaef",
+          "contentHash": "9aaa14135c4fa5277f15803c49323a611545154adfbcea767a9b8daad22d271d",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.259",
+          "name": "GitHub PR Autofix",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "PR Autofix"
+            },
+            {
+              "kind": "commands",
+              "name": "Refresh Pull Requests"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.changed"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "PRs"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "workspace:create",
+            "agent:launch",
+            "notifications:show",
+            "settings:own",
+            "secrets:own",
+            "storage:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/github-pr-autofix/images/icon.png",
+              "alt": "GitHub PR Autofix",
+              "sha256": "df085a1a056d025ab4d5d02df76fa99e42146cb05ce0c73afe12e32292b8e7c0",
+              "width": 256,
+              "height": 256
+            }
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/github-pr-autofix/",
+          "updatedAt": "2027-01-01",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.linear-worktree",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/linear-worktree"
+      },
+      "description": "Connects to Linear with your own API key, lists assigned and ready issues, and spins up a dedicated git worktree and coding agent in one click.",
+      "categories": [
+        "panels",
+        "automation"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "ac6b981293b821ea11de8c2f08eea70c5185eaef",
+          "contentHash": "4dbba97761a1d15358cac72a3cf108c4da4b9b1e7f916a4799c118bac21fe6bf",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.259",
+          "name": "Linear Worktree",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Linear"
+            },
+            {
+              "kind": "commands",
+              "name": "Refresh Linear Issues"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "Linear"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "workspace:create",
+            "agent:launch",
+            "notifications:show",
+            "settings:own",
+            "secrets:own",
+            "storage:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/linear-worktree/images/icon.png",
+              "alt": "Linear Worktree",
+              "sha256": "c566515a0332d2d1875d614b01100544fc9fa26222234cbc5b8896d4011f0032",
+              "width": 256,
+              "height": 256
+            }
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/linear-worktree/",
+          "updatedAt": "2027-01-01",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.sentry-triage",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/sentry-triage"
+      },
+      "description": "Lists unresolved Sentry issues with event counts and stack trace previews, then launches a reproduction and root-cause fix agent in an isolated worktree.",
+      "categories": [
+        "panels",
+        "automation"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "ac6b981293b821ea11de8c2f08eea70c5185eaef",
+          "contentHash": "794a4eccd75de0dc1118fee0ede19d5d6571b4497bd68c7efa9c9cbcba51e869",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.259",
+          "name": "Sentry Triage",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Sentry Triage"
+            },
+            {
+              "kind": "commands",
+              "name": "Refresh Sentry Issues"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "Sentry"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "workspace:create",
+            "agent:launch",
+            "notifications:show",
+            "settings:own",
+            "secrets:own",
+            "storage:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/sentry-triage/images/icon.png",
+              "alt": "Sentry Triage",
+              "sha256": "9f01ae08c60d801d0b9d8a09b26229bbc09e75636235b163c8edc87c3f933159",
+              "width": 256,
+              "height": 256
+            }
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/sentry-triage/",
+          "updatedAt": "2027-01-01",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "eoinforker.slack-bot-bridge",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/eoinforker/ceruden-plugins.git",
+        "ref": "main",
+        "path": "plugins/slack-bot-bridge"
+      },
+      "description": "Connects Slack via Socket Mode or local polling with no public webhooks, lets teammates mention the bot to queue Ceruden agent runs, and posts back status and diff summaries.",
+      "categories": [
+        "panels",
+        "automation"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "ac6b981293b821ea11de8c2f08eea70c5185eaef",
+          "contentHash": "2f3ef15e7a879e31d9c474f98672bc760f7bfca6238c50e7b1e591bd232a3892",
+          "execution": "trusted-worker",
+          "minimumCeruden": "1.4.259",
+          "name": "Slack Bot Bridge",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Slack Bridge"
+            },
+            {
+              "kind": "commands",
+              "name": "Toggle Slack Bot Bridge"
+            },
+            {
+              "kind": "commands",
+              "name": "Poll Slack Channels Now"
+            },
+            {
+              "kind": "events",
+              "name": "agent.status.changed"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "Slack: off"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "workspace:create",
+            "agent:read",
+            "agent:launch",
+            "notifications:show",
+            "settings:own",
+            "secrets:own",
+            "storage:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "plugins/slack-bot-bridge/images/icon.png",
+              "alt": "Slack Bot Bridge",
+              "sha256": "c97ffe08fd9aae5ae9962e9d9d40865e7430aeea56a584986b311fbc15b12176",
+              "width": 256,
+              "height": 256
+            }
+          },
+          "repository": "https://github.com/eoinforker/ceruden-plugins",
+          "homepage": "https://ceruden.com/plugins/slack-bot-bridge/",
+          "updatedAt": "2027-01-01",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
       "id": "eoinforker.cerulean",
       "source": {
         "kind": "git",
